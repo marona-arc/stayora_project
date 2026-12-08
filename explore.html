@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explore Stays | Stayora</title>
+  <meta name="description" content="Search, filter and compare hotels, resorts, apartments and villas.">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the page is painted (prevents a flash of the wrong theme). -->
+  <script>
+    try { if (JSON.parse(localStorage.getItem("stayora_theme")) === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="explore">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Stayora home">Stay<span>ora</span></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="main-nav__list">
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="explore.html" data-nav="explore">Explore Stays</a></li>
+          <li><a href="destinations.html" data-nav="destinations">Destinations</a></li>
+          <li><a href="about.html" data-nav="about">About Us</a></li>
+          <li><a href="favorites.html" data-nav="favorites">Favorites</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Dark theme">
+          <svg class="theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <a class="account-link" href="auth.html" data-account-link>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="account-link__text" data-account-label>Log in</span>
+        </a>
+        <button class="icon-btn" type="button" data-logout hidden aria-label="Log out" title="Log out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Explore Stays</li></ol>
+        <h1>Explore Stays</h1>
+        <p>Search by country, city, area or stay name, then narrow the results with filters. Switch to the map to see where each stay is.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container">
+        <!-- Search bar: values are kept in the URL (URLSearchParams) -->
+        <form class="search-bar panel" id="explore-search" role="search" novalidate>
+          <div class="field search-bar__q">
+            <label for="q">Where to?</label>
+            <input id="q" name="q" type="search" list="q-suggestions" placeholder="Country, city, area or stay name" autocomplete="off">
+            <datalist id="q-suggestions"></datalist>
+          </div>
+          <div class="field">
+            <label for="checkIn">Check-in</label>
+            <input id="checkIn" name="checkIn" type="date">
+          </div>
+          <div class="field">
+            <label for="checkOut">Check-out</label>
+            <input id="checkOut" name="checkOut" type="date">
+          </div>
+          <div class="field search-bar__small">
+            <label for="adults">Adults</label>
+            <input id="adults" name="adults" type="number" min="1" max="10" value="2">
+          </div>
+          <div class="field search-bar__small">
+            <label for="children">Children</label>
+            <input id="children" name="children" type="number" min="0" max="10" value="0">
+          </div>
+          <button class="btn btn--primary search-bar__submit" type="submit">Search</button>
+        </form>
+
+        <div class="explore-toolbar">
+          <div>
+            <h2 class="explore-toolbar__title" id="results-heading">All stays</h2>
+            <p class="muted" id="results-count" aria-live="polite">12 stays found</p>
+          </div>
+          <div class="explore-toolbar__controls">
+            <div class="field field--inline">
+              <label for="sort">Sort by</label>
+              <select id="sort">
+                <option value="recommended">Recommended</option>
+                <option value="price-asc">Price: Low to High</option>
+                <option value="price-desc">Price: High to Low</option>
+                <option value="rating">Highest Rated</option>
+                <option value="popular">Most Popular</option>
+              </select>
+            </div>
+            <div class="view-toggle" role="group" aria-label="Results view">
+              <button type="button" class="view-toggle__btn is-active" id="list-view-btn" aria-pressed="true">List View</button>
+              <button type="button" class="view-toggle__btn" id="map-view-btn" aria-pressed="false">Map View</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="explore-layout">
+          <!-- Filters (collapsible on small screens) -->
+          <aside class="filters panel" id="filters" aria-label="Filters">
+            <button class="btn btn--ghost btn--block filters__toggle" type="button" id="filters-toggle" aria-expanded="false" aria-controls="filters-panel">Show filters</button>
+            <form class="filters__panel" id="filters-panel" novalidate>
+              <div class="filters__head">
+                <h2 class="filters__title">Filters</h2>
+                <button class="btn--link" type="button" id="clear-filters">Clear filters</button>
+              </div>
+
+              <div class="field">
+                <label for="f-country">Country</label>
+                <select id="f-country"><option value="">All countries</option></select>
+              </div>
+              <div class="field">
+                <label for="f-city">City / destination</label>
+                <select id="f-city"><option value="">All destinations</option></select>
+              </div>
+
+              <fieldset class="filter-group">
+                <legend>Type of stay</legend>
+                <div id="f-types" class="filter-options"></div>
+              </fieldset>
+
+              <fieldset class="filter-group">
+                <legend>Price per night</legend>
+                <p class="hint">In US dollars, converted with fixed demo values (not live exchange rates).</p>
+                <div class="form-row">
+                  <div class="field">
+                    <label for="f-min">Min (USD)</label>
+                    <input id="f-min" type="number" min="0" step="10" placeholder="0">
+                  </div>
+                  <div class="field">
+                    <label for="f-max">Max (USD)</label>
+                    <input id="f-max" type="number" min="0" step="10" placeholder="Any">
+                  </div>
+                </div>
+              </fieldset>
+
+              <div class="field">
+                <label for="f-rating">Guest rating</label>
+                <select id="f-rating">
+                  <option value="0">Any rating</option>
+                  <option value="4">4.0 and above</option>
+                  <option value="4.5">4.5 and above</option>
+                  <option value="4.8">4.8 and above</option>
+                </select>
+              </div>
+
+              <div class="field">
+                <label for="f-guests">Guests (total)</label>
+                <input id="f-guests" type="number" min="1" max="12" placeholder="Any">
+                <p class="hint">Shows stays with a room for this many guests.</p>
+              </div>
+
+              <div class="field">
+                <label class="checkbox"><input type="checkbox" id="f-available"> Only stays available for my dates</label>
+                <p class="hint" id="f-available-hint">Choose check-in and check-out dates in the search bar first.</p>
+              </div>
+
+              <fieldset class="filter-group">
+                <legend>Amenities</legend>
+                <div id="f-amenities" class="filter-options"></div>
+              </fieldset>
+            </form>
+          </aside>
+
+          <div class="results">
+            <div class="stay-grid" id="results-list"></div>
+
+            <div class="empty-state" id="empty-state" hidden>
+              <div class="empty-state__icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="28" height="28"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16.5 16.5L21 21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+              </div>
+              <h2>No stays match your search</h2>
+              <p>Try another destination, remove a filter or widen your price range. All twelve stays are only one click away.</p>
+              <button class="btn btn--primary" type="button" id="empty-clear">Clear filters</button>
+            </div>
+
+            <!-- Custom illustrative map (js/map.js) -->
+            <div class="map-view" id="map-view" hidden>
+              <div class="map-toolbar">
+                <div class="map-region-buttons" role="group" aria-label="Map region">
+                  <button type="button" class="chip is-active" data-region="all" aria-pressed="true">All regions</button>
+                  <button type="button" class="chip" data-region="europe" aria-pressed="false">Europe</button>
+                  <button type="button" class="chip" data-region="egypt" aria-pressed="false">Egypt &amp; Red Sea</button>
+                  <button type="button" class="chip" data-region="gulf" aria-pressed="false">Arabian Gulf</button>
+                  <button type="button" class="chip" data-region="asia" aria-pressed="false">Indian Ocean &amp; Asia</button>
+                </div>
+                <div class="map-zoom" role="group" aria-label="Zoom">
+                  <button type="button" class="icon-btn" id="zoom-in" aria-label="Zoom in">+</button>
+                  <button type="button" class="icon-btn" id="zoom-out" aria-label="Zoom out">&minus;</button>
+                </div>
+              </div>
+              <div class="map-frame">
+                <div class="map-canvas" id="map-canvas"></div>
+                <div class="map-preview" id="map-preview" hidden></div>
+              </div>
+              <p class="map-note">Illustrative demo map. Shapes and marker positions are approximate and not to scale. It is not a navigation service, and the stays shown are fictional.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">Stay<span>ora</span></a>
+          <p class="muted">Find your next stay. Hotels, resorts, apartments and villas in six countries.</p>
+          <p class="muted"><small>Educational front-end demonstration. No real bookings or payments.</small></p>
+        </div>
+        <div>
+          <h2>Discover</h2>
+          <ul>
+            <li><a href="explore.html">Explore Stays</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="explore.html?view=map">Map View</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Your trips</h2>
+          <ul>
+            <li><a href="favorites.html">Favorites</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="auth.html">Log in / Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Stayora</h2>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+            <li><a href="about.html#privacy">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-year>2026</span> Stayora. All Rights Reserved.</p>
+        <p>Photos: Unsplash (see docs/image-sources.md)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/explore.js"></script>
+</body>
+</html>

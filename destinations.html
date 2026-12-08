@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Destinations | Stayora</title>
+  <meta name="description" content="Six countries to explore with Stayora: Egypt, France, UAE, Maldives, Switzerland and Indonesia.">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the page is painted (prevents a flash of the wrong theme). -->
+  <script>
+    try { if (JSON.parse(localStorage.getItem("stayora_theme")) === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="destinations">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Stayora home">Stay<span>ora</span></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="main-nav__list">
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="explore.html" data-nav="explore">Explore Stays</a></li>
+          <li><a href="destinations.html" data-nav="destinations">Destinations</a></li>
+          <li><a href="about.html" data-nav="about">About Us</a></li>
+          <li><a href="favorites.html" data-nav="favorites">Favorites</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Dark theme">
+          <svg class="theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <a class="account-link" href="auth.html" data-account-link>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="account-link__text" data-account-label>Log in</span>
+        </a>
+        <button class="icon-btn" type="button" data-logout hidden aria-label="Log out" title="Log out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Destinations</li></ol>
+        <h1>Where would you like to go?</h1>
+        <p>Six countries, from the Mediterranean and the Red Sea to the Alps and the Indian Ocean. Choose a destination to see its stays.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="destination-list" id="destination-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">Stay<span>ora</span></a>
+          <p class="muted">Find your next stay. Hotels, resorts, apartments and villas in six countries.</p>
+          <p class="muted"><small>Educational front-end demonstration. No real bookings or payments.</small></p>
+        </div>
+        <div>
+          <h2>Discover</h2>
+          <ul>
+            <li><a href="explore.html">Explore Stays</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="explore.html?view=map">Map View</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Your trips</h2>
+          <ul>
+            <li><a href="favorites.html">Favorites</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="auth.html">Log in / Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Stayora</h2>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+            <li><a href="about.html#privacy">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-year>2026</span> Stayora. All Rights Reserved.</p>
+        <p>Photos: Unsplash (see docs/image-sources.md)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/destinations.js"></script>
+</body>
+</html>

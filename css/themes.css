@@ -1,0 +1,129 @@
+/* =====================================================================
+   Stayora - themes.css
+   ---------------------------------------------------------------------
+   All colours live here as CSS custom properties (variables).
+   The <html> element gets data-theme="light" or data-theme="dark"
+   (set by a tiny script in <head> before the page is painted, so there
+   is no flash of the wrong theme).
+
+   Two SEPARATE token sets:
+     1. --c-*      : additional pages (Stayora warm/gold design system)
+     2. --home-*   : homepage only, exact colours from the Figma file
+   The homepage never uses the gold palette, and the other pages never
+   use the Figma tokens, so styles cannot leak between them.
+   ===================================================================== */
+
+/* ---------- 1. Additional pages - light theme (default) ---------- */
+:root,
+[data-theme="light"] {
+  --c-gold: #C5A15A;          /* accent: backgrounds, borders, icons */
+  --c-gold-ink: #85662A;      /* darker gold for TEXT (readable contrast) */
+  --c-gold-soft: #F3EAD7;     /* very light gold tint */
+  --c-bg: #FAF8F4;            /* warm white page background */
+  --c-surface: #FFFFFF;       /* cards, panels */
+  --c-surface-2: #F4F0E8;     /* cream surface */
+  --c-text: #242424;          /* primary text */
+  --c-muted: #6B6B6B;         /* secondary text (slightly darker than #757575 for AA contrast) */
+  --c-border: #E5E0D8;        /* light border */
+  --c-on-gold: #1F1B14;       /* text on gold buttons */
+  --c-dark-btn: #242424;
+  --c-on-dark-btn: #FFFFFF;
+  --c-success: #2F7A4D;
+  --c-success-bg: #E5F3EA;
+  --c-danger: #B3261E;
+  --c-danger-bg: #FBE9E7;
+  --c-info: #2D5B8A;
+  --c-info-bg: #E6EEF7;
+  --c-shadow: 0 10px 30px rgba(36, 30, 20, 0.08);
+  --c-shadow-hover: 0 16px 40px rgba(36, 30, 20, 0.14);
+  --c-map-sea: #E6EEF1;
+  --c-map-land: #EFE7D8;
+  --c-map-stroke: #D8CBB2;
+  color-scheme: light;
+}
+
+/* ---------- 1. Additional pages - dark theme ---------- */
+[data-theme="dark"] {
+  --c-gold: #C5A15A;
+  --c-gold-ink: #D8B978;
+  --c-gold-soft: #2C261B;
+  --c-bg: #141414;
+  --c-surface: #202020;
+  --c-surface-2: #292724;
+  --c-text: #F1EDE6;
+  --c-muted: #ABA59C;
+  --c-border: #3A3631;
+  --c-on-gold: #1A160F;
+  --c-dark-btn: #F1EDE6;
+  --c-on-dark-btn: #141414;
+  --c-success: #7FD1A0;
+  --c-success-bg: #1C2F23;
+  --c-danger: #FF9C94;
+  --c-danger-bg: #3A1E1C;
+  --c-info: #9CC3EE;
+  --c-info-bg: #1C2836;
+  --c-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+  --c-shadow-hover: 0 16px 40px rgba(0, 0, 0, 0.5);
+  --c-map-sea: #1A2226;
+  --c-map-land: #2B2823;
+  --c-map-stroke: #4A443A;
+  color-scheme: dark;
+}
+
+/* ---------- 2. Homepage (Figma) - Light Theme, node 5:412 ---------- */
+[data-theme="light"] .home,
+.home {
+  --home-bg: #F7F7F7;            /* frame fill */
+  --home-text: #1D1D1D;          /* primary text */
+  --home-heading-alt: #1D1D1D;   /* "Unmatched quality..." / "What our clients say" */
+  --home-services-text: #1D1D1D; /* service rows */
+  --home-accent: #FFA600;        /* section labels */
+  --home-yellow: #FFC964;        /* "years of experience" frame */
+  --home-counter: #2C2C2C;       /* "35" counter text */
+  --home-faq-bg: rgba(120, 120, 120, 0.09);   /* #787878 at 9% */
+  --home-faq-text: #1D1D1D;
+  --home-faq-answer: #B6B6B6;
+  --home-card-bg: rgba(29, 29, 29, 0.03);     /* testimonial card #1D1D1D 3% */
+  --home-badge-bg: #1D1D1D;      /* round badge on testimonial cards */
+  --home-badge-border: #1D1D1D;
+  --home-badge-icon: #FFFFFF;
+  --home-dot: rgba(29, 29, 29, 0.21);
+  --home-dot-active: #1D1D1D;
+  --home-place-name: #9E9D9D;    /* "Chuo-dori" text colour in light theme */
+  --home-line: #1D1D1D;          /* slider line + indicator */
+  --home-line-3: #FFFFFF;        /* full-width "Line 3" (white in both themes) */
+  --home-cta-bg: rgba(29, 29, 29, 0.10);
+  --home-cta-btn-bg: #1D1D1D;
+  --home-cta-btn-text: #FFFFFF;
+  --home-arrow: #1D1D1D;
+  --home-icon: #1D1D1D;
+  --home-ghost-text: #ECECEC;    /* leftover row (node 5:90) - see docs */
+}
+
+/* ---------- 2. Homepage (Figma) - Dark Theme, node 5:14 ---------- */
+[data-theme="dark"] .home {
+  --home-bg: #23262D;
+  --home-text: #F5F5F5;
+  --home-heading-alt: #FFFFFF;
+  --home-services-text: #ECECEC;
+  --home-accent: #FFA600;
+  --home-yellow: #FFC964;
+  --home-counter: #FFFFFF;
+  --home-faq-bg: rgba(255, 255, 255, 0.09);
+  --home-faq-text: #FFFFFF;
+  --home-faq-answer: #B6B6B6;
+  --home-card-bg: rgba(255, 255, 255, 0.24);
+  --home-badge-bg: #FFFFFF;
+  --home-badge-border: #EAEAEA;
+  --home-badge-icon: #23262D;
+  --home-dot: rgba(255, 255, 255, 0.21);
+  --home-dot-active: #FFFFFF;
+  --home-place-name: #FFFFFF;
+  --home-line: #FFFFFF;
+  --home-line-3: #FFFFFF;
+  --home-cta-bg: rgba(255, 255, 255, 0.10);
+  --home-cta-btn-bg: #FFFFFF;
+  --home-cta-btn-text: #000000;
+  --home-arrow: #FFFFFF;
+  --home-icon: #ECECEC;
+}

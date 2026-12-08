@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About Us | Stayora</title>
+  <meta name="description" content="The story, mission and values behind Stayora.">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the page is painted (prevents a flash of the wrong theme). -->
+  <script>
+    try { if (JSON.parse(localStorage.getItem("stayora_theme")) === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="about">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Stayora home">Stay<span>ora</span></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="main-nav__list">
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="explore.html" data-nav="explore">Explore Stays</a></li>
+          <li><a href="destinations.html" data-nav="destinations">Destinations</a></li>
+          <li><a href="about.html" data-nav="about">About Us</a></li>
+          <li><a href="favorites.html" data-nav="favorites">Favorites</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Dark theme">
+          <svg class="theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <a class="account-link" href="auth.html" data-account-link>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="account-link__text" data-account-label>Log in</span>
+        </a>
+        <button class="icon-btn" type="button" data-logout hidden aria-label="Log out" title="Log out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">About Us</li></ol>
+        <h1>Stays chosen with care</h1>
+        <p>Stayora is a premium accommodation discovery and booking platform, built as a front-end university project at the Faculty of Computers and Data Science, Alexandria University.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">Our story</p>
+          <h2>Less searching, more travelling</h2>
+          <p>Planning a trip often means dozens of open tabs, prices in unfamiliar currencies and photos that leave out the details. Stayora started from a simple idea: show a smaller, carefully described selection of stays and make every step, from first search to confirmation, clear and calm.</p>
+          <p>Our catalogue covers local escapes in Egypt and international favourites in France, the United Arab Emirates, the Maldives, Switzerland and Indonesia. Every price is shown in the local currency, every fee is listed before you confirm, and you can cancel free of charge up to 24 hours before check-in.</p>
+          <p class="notice notice--gold">Stayora is an educational demonstration. Its twelve properties, prices and reviews are fictional, bookings are simulated and no payment is ever taken.</p>
+        </div>
+        <img class="about-grid__img" src="https://images.unsplash.com/photo-1584132967334-10e028bd69f7?auto=format&fit=crop&w=720&h=820&q=70" width="720" height="820" alt="Wooden deck with a table and chairs beside the water" loading="lazy">
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container values-grid">
+        <article class="value-card">
+          <h2>Our mission</h2>
+          <p>To make finding and booking a memorable stay simple, transparent and enjoyable for every kind of traveller.</p>
+        </article>
+        <article class="value-card">
+          <h2>Our vision</h2>
+          <p>A travel platform where local Egyptian escapes and international journeys are equally easy to discover and to trust.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">What we value</p>
+        <h2>Our values</h2>
+        <ul class="feature-grid">
+          <li><h3>Clarity</h3><p>Full price breakdowns, local currencies and plain-language policies.</p></li>
+          <li><h3>Care</h3><p>Stays described honestly, with real guest feedback in mind.</p></li>
+          <li><h3>Choice</h3><p>Hotels, resorts, apartments and villas for couples, families, solo and business travellers.</p></li>
+          <li><h3>Respect</h3><p>We collect only what a booking needs and never ask for real payment details.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section section--soft">
+      <div class="container">
+        <p class="eyebrow">Why choose Stayora</p>
+        <h2>Everything you need, nothing you don't</h2>
+        <ul class="feature-grid feature-grid--3">
+          <li><h3>Four types of stay</h3><p><a href="explore.html?type=Hotel">Hotels</a>, <a href="explore.html?type=Resort">resorts</a>, <a href="explore.html?type=Apartment">apartments</a> and <a href="explore.html?type=Villa">villas</a>, each with clear room or unit options.</p></li>
+          <li><h3>Local and international</h3><p>Four Egyptian destinations plus Paris, Nice, Dubai, Abu Dhabi, the Maldives, Interlaken, Zurich and Bali. <a href="destinations.html">See destinations</a>.</p></li>
+          <li><h3>Simple booking</h3><p>Choose a room, pick dates and guests, see the total and confirm in one page. Manage or cancel later from <a href="account.html">My Account</a>.</p></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="contact">
+      <div class="container about-grid">
+        <div>
+          <p class="eyebrow">Contact</p>
+          <h2>Talk to the team</h2>
+          <p>Stayora is a student project, so there is no customer service line. For questions about the project, please contact the team through the course's teaching assistant.</p>
+          <p class="muted">Demo addresses shown on the site (such as hello@stayora.example) use the reserved ".example" domain and do not receive email.</p>
+        </div>
+        <div id="privacy">
+          <p class="eyebrow">Privacy policy</p>
+          <h2>Your data stays in your browser</h2>
+          <p>Everything you enter (account, favorites, bookings and reviews) is saved only in your own browser's localStorage. Nothing is sent to a server. Clearing your browser data removes it.</p>
+          <p>Passwords are stored as salted hashes, never as plain text. Even so, this is a teaching demo and not a secure system: please do not use a real password or real personal details.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">Stay<span>ora</span></a>
+          <p class="muted">Find your next stay. Hotels, resorts, apartments and villas in six countries.</p>
+          <p class="muted"><small>Educational front-end demonstration. No real bookings or payments.</small></p>
+        </div>
+        <div>
+          <h2>Discover</h2>
+          <ul>
+            <li><a href="explore.html">Explore Stays</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="explore.html?view=map">Map View</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Your trips</h2>
+          <ul>
+            <li><a href="favorites.html">Favorites</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="auth.html">Log in / Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Stayora</h2>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+            <li><a href="about.html#privacy">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-year>2026</span> Stayora. All Rights Reserved.</p>
+        <p>Photos: Unsplash (see docs/image-sources.md)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

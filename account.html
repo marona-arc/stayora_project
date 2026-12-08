@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Account | Stayora</title>
+  <meta name="description" content="Your Stayora profile and bookings.">
+  <link rel="icon" href="assets/logo/favicon.svg" type="image/svg+xml">
+  <!-- Apply the saved theme before the page is painted (prevents a flash of the wrong theme). -->
+  <script>
+    try { if (JSON.parse(localStorage.getItem("stayora_theme")) === "dark") document.documentElement.setAttribute("data-theme", "dark"); } catch (e) {}
+  </script>
+  <link rel="stylesheet" href="css/themes.css">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body data-page="account">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="index.html" aria-label="Stayora home">Stay<span>ora</span></a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Main navigation">
+        <ul class="main-nav__list">
+          <li><a href="index.html" data-nav="home">Home</a></li>
+          <li><a href="explore.html" data-nav="explore">Explore Stays</a></li>
+          <li><a href="destinations.html" data-nav="destinations">Destinations</a></li>
+          <li><a href="about.html" data-nav="about">About Us</a></li>
+          <li><a href="favorites.html" data-nav="favorites">Favorites</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn" type="button" data-theme-toggle aria-pressed="false" aria-label="Switch to dark theme" title="Dark theme">
+          <svg class="theme-icon--moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+          <svg class="theme-icon--sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </button>
+        <a class="account-link is-active" href="auth.html" data-account-link>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M4 21c.8-4.2 4-6.5 8-6.5s7.2 2.3 8 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+          <span class="account-link__text" data-account-label>Log in</span>
+        </a>
+        <button class="icon-btn" type="button" data-logout hidden aria-label="Log out" title="Log out">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4h3a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-3M10 16l4-4-4-4M14 12H4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+
+      <button class="icon-btn menu-toggle" type="button" data-menu-toggle aria-controls="main-nav" aria-expanded="false" aria-label="Open menu">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <section class="page-hero">
+      <div class="container">
+        <ol class="breadcrumb" aria-label="Breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">My Account</li></ol>
+        <h1 id="account-title">My Account</h1>
+        <p>Manage your profile and your bookings.</p>
+      </div>
+    </section>
+
+    <section class="section section--tight">
+      <div class="container account-layout" id="account-root" hidden>
+        <aside class="panel profile-card" aria-labelledby="profile-title">
+          <div class="profile-card__avatar" id="profile-avatar" aria-hidden="true">S</div>
+          <h2 id="profile-title">Profile</h2>
+          <dl class="profile-details">
+            <div><dt>Full name</dt><dd id="p-name"></dd></div>
+            <div><dt>Email</dt><dd id="p-email"></dd></div>
+            <div><dt>Phone</dt><dd id="p-phone"></dd></div>
+          </dl>
+          <button class="btn btn--ghost btn--block" type="button" id="edit-profile-btn" aria-expanded="false" aria-controls="profile-form">Edit profile</button>
+          <form id="profile-form" class="profile-form" novalidate hidden>
+            <div class="field">
+              <label for="pf-name">Full name</label>
+              <input id="pf-name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="pf-phone">Phone (optional)</label>
+              <input id="pf-phone" type="tel" autocomplete="tel">
+            </div>
+            <p class="hint">Your email is your login and cannot be changed in this demo.</p>
+            <div class="form-actions">
+              <button class="btn btn--primary" type="submit">Save changes</button>
+              <button class="btn btn--ghost" type="button" id="cancel-profile">Cancel</button>
+            </div>
+          </form>
+          <button class="btn btn--danger btn--block" type="button" data-logout>Log out</button>
+        </aside>
+
+        <section class="bookings" aria-labelledby="bookings-title">
+          <h2 id="bookings-title">My bookings</h2>
+          <div class="tabs" role="tablist" aria-label="Booking status">
+            <button type="button" role="tab" class="tab" id="tab-upcoming" aria-selected="true" aria-controls="booking-panel" data-status="confirmed">Upcoming <span class="tab__count" id="count-confirmed">0</span></button>
+            <button type="button" role="tab" class="tab" id="tab-completed" aria-selected="false" aria-controls="booking-panel" data-status="completed" tabindex="-1">Completed <span class="tab__count" id="count-completed">0</span></button>
+            <button type="button" role="tab" class="tab" id="tab-cancelled" aria-selected="false" aria-controls="booking-panel" data-status="cancelled" tabindex="-1">Cancelled <span class="tab__count" id="count-cancelled">0</span></button>
+          </div>
+          <div id="booking-panel" role="tabpanel" aria-labelledby="tab-upcoming">
+            <ul class="booking-items" id="booking-items"></ul>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <!-- Cancellation confirmation dialog -->
+    <dialog class="modal" id="cancel-dialog" aria-labelledby="cancel-title">
+      <div class="modal__header">
+        <h2 id="cancel-title">Cancel this booking?</h2>
+        <button class="modal__close" type="button" data-close-dialog aria-label="Close">&times;</button>
+      </div>
+      <div class="modal__body">
+        <p id="cancel-text"></p>
+        <p class="muted">This is a demonstration: no refund or payment takes place. The room becomes available again.</p>
+        <div class="form-actions">
+          <button class="btn btn--danger" type="button" id="confirm-cancel">Yes, cancel booking</button>
+          <button class="btn btn--ghost" type="button" data-close-dialog>Keep booking</button>
+        </div>
+      </div>
+    </dialog>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="site-footer__grid">
+        <div>
+          <a class="brand" href="index.html">Stay<span>ora</span></a>
+          <p class="muted">Find your next stay. Hotels, resorts, apartments and villas in six countries.</p>
+          <p class="muted"><small>Educational front-end demonstration. No real bookings or payments.</small></p>
+        </div>
+        <div>
+          <h2>Discover</h2>
+          <ul>
+            <li><a href="explore.html">Explore Stays</a></li>
+            <li><a href="destinations.html">Destinations</a></li>
+            <li><a href="explore.html?view=map">Map View</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Your trips</h2>
+          <ul>
+            <li><a href="favorites.html">Favorites</a></li>
+            <li><a href="account.html">My Account</a></li>
+            <li><a href="auth.html">Log in / Register</a></li>
+          </ul>
+        </div>
+        <div>
+          <h2>Stayora</h2>
+          <ul>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html#contact">Contact</a></li>
+            <li><a href="about.html#privacy">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-year>2026</span> Stayora. All Rights Reserved.</p>
+        <p>Photos: Unsplash (see docs/image-sources.md)</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/account.js"></script>
+</body>
+</html>

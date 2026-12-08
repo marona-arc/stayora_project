@@ -1,0 +1,827 @@
+/* =====================================================================
+   Stayora - home.css
+   ---------------------------------------------------------------------
+   Faithful recreation of the Figma landing page
+   ("Premium Stays website Template", frames "Light theme" 5:412 and
+   "Dark Theme" 5:14, both 1280 x 4888 px).
+
+   HOW IT WORKS
+   At the reference width (1280 px and wider) every element is placed
+   with position: absolute using the x / y coordinates measured in Figma
+   (see figma-sizes.xlsx). Each <section> has the exact height of its
+   band in the Figma frame, so the sections add up to 4888 px.
+   The "top" values below are (Figma y - section top).
+
+     section          Figma y      height
+     .h-hero          0            785
+     .h-about         785          455
+     .h-rooms         1240         460
+     .h-services      1700         760
+     .h-why           2460         540
+     .h-testimonials  3000         460
+     .h-areas         3460         920
+     .h-cta           4380         232
+     .h-footer        4612         276      total = 4888
+
+   Colours come from the --home-* variables in themes.css.
+   Smaller screens are handled in responsive.css.
+   ===================================================================== */
+
+.home {
+  background: var(--home-bg);
+  color: var(--home-text);
+  font-family: "Manrope", sans-serif;
+}
+
+/* Theme-specific Figma content: the Light Theme frame contains one
+   extra row of services (12 instead of 8) and one leftover row. */
+[data-theme="dark"] .home .light-only { display: none; }
+
+.h-page {
+  min-width: 1280px;         /* desktop reference width (removed on small screens) */
+  overflow-x: hidden;
+}
+
+/* The 1280 px Figma frame, centred on wider screens. */
+.h-frame {
+  position: relative;
+  width: 1280px;
+  height: 100%;
+  margin: 0 auto;
+}
+
+.h-page section,
+.h-hero,
+.h-footer {
+  position: relative;
+  background: var(--home-bg);
+}
+
+/* Shared orange section label (Raleway 17 px, letter-spacing 3 px). */
+.h-label {
+  position: absolute;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 17px;
+  font-weight: 400;
+  line-height: 31.4px;
+  letter-spacing: 3px;
+  color: var(--home-accent);
+  white-space: nowrap;
+}
+
+.h-page h2,
+.h-page h3 { margin: 0; }
+
+/* ================= HERO ================= */
+.h-hero { height: 785px; overflow: hidden; background: #23262D; }
+
+.h-hero__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 785px;
+  object-fit: cover;
+  object-position: center;
+}
+/* Figma: image overlay #000000 at 58% */
+.h-hero__overlay { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.58); }
+
+.h-logo {
+  position: absolute;
+  left: 59px;
+  top: 45px;
+  height: 53px;
+  font-family: "Playfair Display SC", serif;
+  font-size: 40px;
+  line-height: 53.3px;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+
+.h-nav {
+  position: absolute;
+  left: 295px;
+  top: 58px;
+  right: 166px;               /* ends just before "Book Now" (x = 1122) */
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 26px;
+}
+.h-nav__list {
+  display: flex;
+  gap: 52px;                  /* measured gap between the Figma nav items */
+  list-style: none;
+}
+.h-nav__list a {
+  font-family: "EB Garamond", serif;
+  font-size: 22px;
+  line-height: 25.4px;
+  letter-spacing: -0.44px;
+  color: #FFFFFF;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.h-nav__list a:hover,
+.h-nav__list a.is-active { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+
+/* Theme + account buttons: added for the required functionality,
+   kept small and white so the Figma composition stays the same. */
+.h-nav__tools { display: flex; gap: 6px; }
+.h-tool {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+.h-tool:hover { background: rgba(255, 255, 255, 0.15); }
+.h-tool__label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+.h-book-btn {
+  position: absolute;
+  left: 1122px;
+  top: 54px;
+  width: 99px;
+  height: 42px;
+  padding: 0;
+  border: 0;
+  background: #FFFFFF;
+  color: #23262D;
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 25.4px;
+  letter-spacing: -0.44px;
+  transition: background-color 0.2s;
+}
+.h-book-btn:hover { background: #FFC964; }
+
+.h-hero__line {
+  position: absolute;
+  left: 59px;
+  top: 134px;
+  width: 1162px;
+  height: 1px;
+  background: #FFFFFF;
+}
+
+.h-hero__title {
+  position: absolute;
+  left: 119px;
+  top: 337px;
+  width: 1042px;
+  font-family: "DM Serif Display", serif;
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 30px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #FFFFFF;
+  white-space: nowrap;
+}
+
+.h-hero__subtitle {
+  position: absolute;
+  left: 159px;
+  top: 398px;
+  width: 961px;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 21px;
+  font-weight: 500;
+  line-height: 38.5px;
+  letter-spacing: 1px;
+  text-align: center;
+  color: #FFFFFF;
+}
+
+.h-scroll {
+  position: absolute;
+  left: 629px;
+  top: 728px;
+  width: 23px;
+  height: 23px;
+}
+.h-menu-toggle { display: none; }
+
+/* ================= ABOUT ================= */
+.h-about { height: 455px; }
+
+/* "12 Handpicked stays" frame: yellow 194 x 106.2 rectangle with a
+   background-coloured inner rectangle, and two gaps cut in the top and
+   bottom borders (Figma Group 3). */
+.h-counter { position: absolute; left: 83px; top: 123px; width: 194px; height: 143.7px; }
+.h-counter__border {
+  position: absolute;
+  left: 0;
+  top: 18.4px;
+  width: 194px;
+  height: 106.2px;
+  border: solid #FFC964;
+  border-width: 3.2px 4px;
+}
+.h-counter__gap {
+  position: absolute;
+  left: 59.9px;
+  width: 75px;
+  height: 35.1px;
+  background: var(--home-bg);
+}
+.h-counter__gap--top { top: 0; }
+.h-counter__gap--bottom { top: 108.6px; }
+.h-counter__number {
+  position: absolute;
+  left: 24px;
+  top: 42.3px;
+  width: 51.1px;
+  height: 49.5px;
+  font-family: "Raleway", sans-serif;
+  font-size: 43.9px;
+  font-weight: 700;
+  line-height: 49.5px;
+  color: var(--home-counter);
+}
+.h-counter__label {
+  position: absolute;
+  left: 86.2px;
+  top: 55.1px;
+  width: 95px;
+  font-family: "Old Standard TT", serif;
+  font-size: 16.6px;
+  line-height: 17.8px;
+  letter-spacing: -0.31px;
+  color: var(--home-counter);
+}
+
+.h-about__label { left: 333px; top: 124px; }
+.h-about__heading {
+  position: absolute;
+  left: 333px;
+  top: 169px;
+  width: 288px;
+  font-family: "DM Serif Display", serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 42px;
+  letter-spacing: -0.55px;
+  color: var(--home-text);
+}
+.h-about__text {
+  position: absolute;
+  left: 677px;
+  top: 100px;
+  width: 519px;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  line-height: 31.4px;
+  color: var(--home-text);
+}
+
+/* ================= STAY TYPES (4 cards, 254 x 373) ================= */
+.h-rooms { height: 460px; }
+.h-rooms__list { list-style: none; }
+.h-room {
+  position: absolute;
+  top: 23px;
+  width: 254px;
+  height: 373px;
+}
+.h-room--1 { left: 75px; }
+.h-room--2 { left: 367px; }
+.h-room--3 { left: 659px; }
+.h-room--4 { left: 951px; }
+.h-room a {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  color: #FFFFFF;
+  text-decoration: none;
+}
+.h-room img { width: 254px; height: 373px; object-fit: cover; transition: transform 0.5s ease; }
+.h-room a:hover img { transform: scale(1.04); }
+/* Image overlays measured in Figma: 20%, 2 x 20%, 38%, 35% black */
+.h-room a::after { content: ""; position: absolute; inset: 0; }
+.h-room--1 a::after { background: rgba(0, 0, 0, 0.20); }
+.h-room--2 a::after { background: rgba(0, 0, 0, 0.36); }
+.h-room--3 a::after { background: rgba(0, 0, 0, 0.38); }
+.h-room--4 a::after { background: rgba(0, 0, 0, 0.35); }
+.h-room__label {
+  position: absolute;
+  z-index: 1;
+  left: 0;
+  right: 0;
+  top: 170px;
+  font-family: "Old Standard TT", serif;
+  font-size: 20px;
+  line-height: 31.4px;
+  text-align: center;
+}
+
+/* ================= SERVICES ================= */
+.h-services { height: 760px; }
+.h-services__label {
+  left: 80px;
+  top: 56.3px;
+  font-size: 14.9px;
+  line-height: 27.5px;
+  letter-spacing: 2.63px;
+}
+.h-services__heading {
+  position: absolute;
+  left: 80px;
+  top: 102px;
+  width: 265px;
+  font-family: "DM Serif Display", serif;
+  font-size: 22.8px;
+  font-weight: 400;
+  line-height: 36.9px;
+  letter-spacing: -0.48px;
+  color: var(--home-services-text);
+}
+
+.h-services-row { position: absolute; left: 0; width: 1280px; height: 139px; list-style: none; }
+.h-services-row--a { top: 48px; }
+.h-services-row--b { top: 275px; }
+.h-services-row--c { top: 521px; }
+
+.h-service {
+  position: absolute;
+  top: 0;
+  width: 278px;
+  height: 137px;
+  color: var(--home-services-text);
+  text-align: center;
+}
+.h-services-row--a .h-service:nth-child(1) { left: 357px; }
+.h-services-row--a .h-service:nth-child(2) { left: 641px; }
+.h-services-row--a .h-service:nth-child(3) { left: 925px; }
+.h-services-row--b .h-service:nth-child(1),
+.h-services-row--c .h-service:nth-child(1) { left: 70px; }
+.h-services-row--b .h-service:nth-child(2),
+.h-services-row--c .h-service:nth-child(2) { left: 357px; }
+.h-services-row--b .h-service:nth-child(3),
+.h-services-row--c .h-service:nth-child(3) { left: 644px; }
+.h-services-row--b .h-service:nth-child(4),
+.h-services-row--c .h-service:nth-child(4) { left: 931px; }
+
+.h-service__icon {
+  position: absolute;
+  left: 122px;
+  top: 0;
+  width: 34px;
+  height: 34px;
+  color: var(--home-icon);
+}
+.h-service__icon svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.h-service__title {
+  position: absolute;
+  left: 0;
+  top: 41px;
+  width: 278px;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 31.4px;
+}
+/* In Figma the "Wi-Fi" title alone uses the bold display serif. */
+.h-service__title--serif { font-family: "DM Serif Display", serif; }
+.h-service__text {
+  position: absolute;
+  left: 23.5px;
+  top: 80px;
+  width: 231px;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 10px;
+  line-height: 19px;
+}
+/* First item of row B is 139 px tall with a 36 px icon. */
+.h-service--tall { height: 139px; }
+.h-service--tall .h-service__icon,
+.h-service--tall .h-service__icon svg { width: 36px; height: 36px; }
+.h-service--tall .h-service__icon { left: 121px; }
+.h-service--tall .h-service__title { top: 43px; }
+.h-service--tall .h-service__text { top: 82px; }
+
+/* Leftover light-theme row (Figma node 5:90 at x=27, y=1037). */
+.h-services-row--ghost { top: 252px; display: none; } /* hidden: probable Figma leftover, see README "Differences from the Figma design" */
+.h-services-row--ghost .h-service { color: var(--home-ghost-text); }
+.h-services-row--ghost .h-service:nth-child(1) { left: 27px; }
+.h-services-row--ghost .h-service:nth-child(2) { left: 314px; }
+.h-services-row--ghost .h-service:nth-child(3) { left: 601px; }
+.h-services-row--ghost .h-service:nth-child(4) { left: 888px; }
+
+/* ================= WHY CHOOSE US ================= */
+.h-why { height: 540px; }
+.h-why__img {
+  position: absolute;
+  left: 70px;
+  top: 31px;
+  width: 471px;
+  height: 438px;
+  object-fit: cover;
+}
+.h-why__award { position: absolute; left: 460px; top: 59px; width: 56.8px; height: 47.1px; }
+.h-why__label { left: 590px; top: 31px; }
+.h-why__heading {
+  position: absolute;
+  left: 590px;
+  top: 80px;
+  width: 622px;
+  font-family: "DM Serif Display", serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 31.4px;
+  color: var(--home-heading-alt);
+}
+
+.h-faq {
+  position: absolute;
+  left: 588px;
+  top: 136px;
+  width: 622px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;                  /* 2596 -> 2668 -> 2740 -> 2812, each item 52 px */
+}
+.h-faq__item { min-height: 52px; background: var(--home-faq-bg); }
+.h-faq__q { margin: 0; }
+.h-faq__q button {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 52px;
+  padding: 10px 60px 10px 24px;
+  border: 0;
+  background: transparent;
+  color: var(--home-faq-text);
+  font-family: "Raleway", sans-serif;
+  font-size: 15px;
+  line-height: 31.4px;
+  text-align: left;
+}
+/* 23 x 23 chevron at x = 1154 (33 px from the right edge) */
+.h-faq__icon {
+  position: absolute;
+  right: 33px;
+  top: 14.5px;
+  width: 23px;
+  height: 23px;
+}
+.h-faq__icon::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 5px;
+  width: 8px;
+  height: 8px;
+  border-right: 1.6px solid currentColor;
+  border-bottom: 1.6px solid currentColor;
+  transform: rotate(45deg);
+  transition: transform 0.25s;
+}
+.h-faq__q button[aria-expanded="true"] .h-faq__icon::before { transform: translateY(4px) rotate(-135deg); }
+.h-faq__a {
+  width: 558px;
+  margin: -1px 0 0 24px;
+  padding-bottom: 22px;       /* open item is 117 px tall */
+  font-family: "Raleway", sans-serif;
+  font-size: 13px;
+  line-height: 22px;
+  color: var(--home-faq-answer);
+}
+
+/* ================= TESTIMONIALS ================= */
+.h-testimonials { height: 460px; }
+.h-testimonials__label { left: 80px; top: 41px; }
+.h-testimonials__heading {
+  position: absolute;
+  left: 80px;
+  top: 90px;
+  width: 302px;
+  font-family: "DM Serif Display", serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 31.4px;
+  color: var(--home-heading-alt);
+}
+.h-arrow {
+  position: absolute;
+  top: 80px;
+  width: 35px;
+  height: 35px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--home-arrow);
+}
+.h-arrow:hover { color: var(--home-accent); }
+.h-arrow--prev { left: 1115px; }
+.h-arrow--next { left: 1165px; }
+
+.h-testimonials__track { position: absolute; left: 80px; top: 146px; width: 1120px; height: 229px; }
+
+.h-tcard {
+  position: absolute;
+  top: 0;
+  width: 542px;
+  height: 229px;
+  background: var(--home-card-bg);
+  color: var(--home-heading-alt);
+}
+.h-tcard:nth-child(1) { left: 0; }
+.h-tcard:nth-child(2) { left: 578px; }
+.h-tcard__avatar {
+  position: absolute;
+  left: 18.6px;
+  top: 27.8px;
+  width: 74.2px;
+  height: 74.2px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.h-tcard:nth-child(2) .h-tcard__avatar { height: 75px; }
+.h-tcard__name {
+  position: absolute;
+  left: 118.8px;
+  top: 27.8px;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 24.8px;
+  font-weight: 700;
+  line-height: 27.8px;
+  white-space: nowrap;
+}
+.h-tcard__meta {
+  position: absolute;
+  left: 118.8px;
+  top: 63.3px;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 13.9px;
+  line-height: 27.8px;
+  white-space: nowrap;
+}
+.h-tcard__meta strong { margin-left: 6px; font-size: 14.8px; font-weight: 700; }
+.h-tcard__stars { position: absolute; left: 118.8px; top: 98.7px; display: flex; gap: 0.6px; width: 77px; height: 15.4px; }
+.h-tcard__stars svg { width: 15.4px; height: 15.4px; fill: #FFA600; }
+.h-tcard__time {
+  position: absolute;
+  left: 206px;
+  top: 94px;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 11.1px;
+  line-height: 21.3px;
+  white-space: nowrap;
+}
+.h-tcard__quote {
+  position: absolute;
+  left: 119px;
+  top: 138px;
+  width: 384.1px;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 14.4px;
+  line-height: 30px;
+}
+.h-tcard:nth-child(2) .h-tcard__quote { top: 136px; font-family: "Manrope", sans-serif; font-weight: 500; }
+.h-tcard__badge {
+  position: absolute;
+  left: 479px;
+  top: 20px;
+  width: 43px;
+  height: 43px;
+  border-radius: 21.5px;
+  background: var(--home-badge-bg);
+  border: 1px solid var(--home-badge-border);
+  color: var(--home-badge-icon);
+}
+.h-tcard__badge svg { position: absolute; left: 9.3px; top: 9.3px; width: 22.4px; height: 22.4px; fill: currentColor; }
+
+/* Pagination: dots of 11 px, active pill 37 x 11 (radius 5.5). */
+.h-dots { position: absolute; left: 589.5px; top: 417px; display: flex; gap: 10px; height: 11px; }
+.h-dot {
+  width: 11px;
+  height: 11px;
+  padding: 0;
+  border: 0;
+  border-radius: 5.5px;
+  background: var(--home-dot);
+  transition: width 0.25s, background-color 0.25s;
+}
+.h-dot[aria-current="true"] { width: 37px; background: var(--home-dot-active); }
+
+/* ================= DESTINATIONS (Service Areas) ================= */
+.h-areas { height: 920px; }
+.h-areas__frame { overflow: hidden; }    /* clip the slider at the frame edges, like Figma */
+.h-areas__label { left: 80px; top: 48px; }
+.h-areas__heading {
+  position: absolute;
+  left: 80px;
+  top: 97px;
+  font-family: "DM Serif Display", serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 31.4px;
+  color: var(--home-heading-alt);
+  white-space: nowrap;
+}
+.h-areas__text {
+  position: absolute;
+  left: 80px;
+  top: 149px;
+  width: 1120px;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  line-height: 27px;
+  color: var(--home-heading-alt);
+}
+.h-areas__line3 { position: absolute; left: -36px; top: 714px; width: 1351px; height: 1px; background: var(--home-line-3); }
+
+.h-slider { position: absolute; inset: 0; }
+.h-slider__line { position: absolute; left: 67px; top: 701px; width: 1133px; height: 1px; background: var(--home-line); }
+.h-slider__indicator {
+  position: absolute;
+  left: 304px;
+  top: 697px;
+  width: 29px;
+  height: 7px;
+  background: var(--home-line);
+  transition: left 0.35s ease;
+}
+.h-slider__main,
+.h-slider__side { position: absolute; display: block; padding: 0; border: 0; background: #2C2F36; overflow: hidden; }
+.h-slider__main { left: 398px; top: 322px; width: 663px; height: 467px; }
+.h-slider__side--next { left: 1173px; top: 385px; width: 663px; height: 467px; }
+.h-slider__side--prev { left: -344px; top: 550px; width: 451px; height: 317px; }
+.h-slider img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.5s; }
+.h-slider__main:hover img { transform: scale(1.03); }
+.h-slider__side::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, 0.2); }
+.h-slider__name {
+  position: absolute;
+  left: 247px;
+  top: 429px;
+  width: 262px;
+  height: 67px;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 48px;
+  line-height: 67px;
+  color: var(--home-place-name);
+  white-space: nowrap;
+  pointer-events: none;
+}
+.h-slider__caption {
+  position: absolute;
+  left: 126px;
+  top: 769px;
+  width: 260px;
+  margin: 0;
+  font-family: "DM Serif Display", serif;
+  font-size: 26px;
+  line-height: 31.4px;
+  color: var(--home-heading-alt);
+  opacity: 0.56;
+}
+
+/* ================= CALL TO ACTION ================= */
+.h-cta { height: 232px; z-index: 1; }
+.h-cta__box {
+  position: absolute;
+  left: 112px;
+  top: 66px;
+  width: 1056px;
+  height: 222px;              /* bottom 56 px sit under the footer, as in Figma */
+  border-radius: 10px;
+  background: var(--home-cta-bg);
+}
+.h-cta__text {
+  position: absolute;
+  left: 56px;
+  top: 50px;
+  width: 506px;
+  margin: 0;
+  font-family: "Raleway", sans-serif;
+  font-size: 16px;
+  line-height: 33px;
+  color: var(--home-heading-alt);
+}
+.h-cta__btn {
+  position: absolute;
+  left: 663.5px;
+  top: 62px;
+  width: 350px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--home-cta-btn-bg);
+  color: var(--home-cta-btn-text);
+  font-family: "Manrope", sans-serif;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 25.4px;
+  text-decoration: none;
+}
+.h-cta__btn:hover { opacity: 0.88; }
+
+/* ================= FOOTER (white in both themes) ================= */
+.h-footer { z-index: 2; height: 276px; background: #FFFFFF; color: #393C42; }
+.h-footer__top { height: 189px; }
+.h-footer__logo {
+  position: absolute;
+  left: 70px;
+  top: 68px;
+  font-family: "Playfair Display SC", serif;
+  font-size: 40px;
+  line-height: 53.3px;
+  color: #393C42;
+  text-decoration: none;
+}
+.h-footer__col { position: absolute; top: 38px; list-style: none; margin: 0; }
+.h-footer__col ul { list-style: none; }
+.h-footer__col--1 { left: 321px; }
+.h-footer__col--2 { left: 484px; }
+.h-footer__col--3 { left: 673px; }
+.h-footer__col--4 { left: 1006px; }
+.h-footer__col li,
+.h-footer__col p,
+.h-footer__title {
+  position: relative;
+  height: 22px;
+  margin: 0 0 24px;           /* rows at y 4650, 4696, 4742 (46 px apart) */
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 21.9px;
+  white-space: nowrap;
+}
+/* 4 x 4 square bullets, 19 px left of the text */
+.h-footer__col--1 li::before,
+.h-footer__col--2 li::before,
+.h-footer__col--4 li::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 9px;
+  width: 4px;
+  height: 4px;
+  background: #393C42;
+}
+.h-footer__col a { color: #393C42; text-decoration: none; }
+.h-footer__col a:hover { text-decoration: underline; }
+.h-footer .h-footer__title { font-weight: 700; margin: 0 0 24px; }
+.h-footer__phone,
+.h-footer__place { padding-left: 20px; }
+.h-footer__phone svg { position: absolute; left: -3px; top: 3px; }
+.h-footer__place svg { position: absolute; left: -1px; top: 4px; }
+
+.h-footer__bar { position: absolute; left: 0; right: 0; top: 189px; height: 87px; background: #23262D; }
+.h-footer__copy {
+  position: absolute;
+  left: 70px;
+  top: 31px;
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: 20px;
+  line-height: 27.3px;
+  color: #CFCFCF;
+}
+.h-footer__social { position: absolute; left: 1082.6px; top: 23px; display: flex; gap: 7.5px; }
+.h-social {
+  display: grid;
+  place-items: center;
+  width: 40.8px;
+  height: 40.8px;
+  padding: 0;
+  border: 1px solid #CFCFCF;
+  border-radius: 50%;
+  background: transparent;
+  color: #CFCFCF;
+}
+.h-social svg { fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.h-social:hover { background: rgba(255, 255, 255, 0.1); }
+
+/* Keyboard focus on the dark hero and footer bar */
+.h-hero :focus-visible,
+.h-footer__bar :focus-visible { outline-color: #FFC964; }
